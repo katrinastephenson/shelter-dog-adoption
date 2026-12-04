@@ -620,7 +620,7 @@ const D = /*DATA-START*/{"n":79284,"events":40005,"median_all":17.0,"outcomes":[
     const st = D.hazard_type[0].q, ow = D.hazard_type[1].q, pa = D.hazard_type[2].q;
     s += `<text class="kmlab" x="${X(4) + 10}" y="${Y(st[4]) + 5}" fill="${cols[0]}">Stray: ${(st[4] * 100).toFixed(1)}% on day 4</text>`;
     s += `<text class="kmlab" x="${m.l + 8}" y="${Y(ow[2]) - 12}" fill="${cols[1]}">Owner surrender</text>`;
-    s += `<text class="kmlab" x="${X(7)}" y="${Y(0) - 22}" fill="${cols[2]}" text-anchor="middle">Public assist</text>`;
+    s += `<text class="kmlab" x="${X(7)}" y="${Y(Math.max(...pa.slice(4, 11))) - 14}" fill="${cols[2]}" text-anchor="middle">Public assist</text>`;
     host.innerHTML = s + '</svg>';
     $('#early-total').textContent = num(D.early_adoptions.total);
     $('#early-owner').textContent = num(D.early_adoptions.owner);
