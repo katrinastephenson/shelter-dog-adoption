@@ -183,9 +183,9 @@
   .key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: .35rem; vertical-align: -1px; }
 
   /* ===== 07 model ===== */
-  .eqcard { padding: 1.3rem 1.5rem; }
+  .eqcard { padding: 1.3rem 1.5rem; container-type: inline-size; }
   .eqcard small { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-  .eqcard .eq { font-family: "Iowan Old Style", Cambria, Georgia, serif; font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.6rem); color: #fff; margin: .6rem 0 1rem; max-width: none; line-height: 1.5; }
+  .eqcard .eq { font-family: "Iowan Old Style", Cambria, Georgia, serif; font-style: italic; font-size: clamp(.72rem, 3.55cqi, 1.6rem); color: #fff; margin: .6rem 0 1rem; max-width: none; line-height: 1.5; white-space: nowrap; }
   .eqcard .eq .up { font-style: normal; }
   .eqcard ul { font-size: .93rem; color: var(--on-ink-soft); }
   .eqcard ul b { color: var(--on-ink); font-weight: 600; }
@@ -400,7 +400,7 @@
   <section id="c7" class="band-dark band-glow">
     <div class="wrap">
       <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">07</span><div><span class="kicker">The model</span><h2>A stratified Cox model with early and late effects for intake condition</h2></div></header>
-      <div class="cols" style="--cols: 1.2fr 1fr">
+      <div class="cols" style="--cols: 1.35fr 1fr">
         <div class="card eqcard reveal">
           <small>Stratified Cox model with Heaviside functions</small>
           <p class="eq">h<sub>g</sub>(t, <span class="up">X</span>) = h<sub>0g</sub>(t) · exp[ β′<span class="up">X</span> + δ<sub>1</sub>′<span class="up">C</span> · g<sub>1</sub>(t) + δ<sub>2</sub>′<span class="up">C</span> · g<sub>2</sub>(t) ]</p>
