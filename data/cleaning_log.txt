@@ -1,0 +1,19 @@
+Intake records, all animals: 173,812
+Outcome records, all animals: 173,775
+Dog intake records: 94,588
+Dog outcome records: 94,493
+Unique dogs (first intake kept): 80,211
+Excluded: euthanasia request or wildlife intake: 174
+Abandoned intakes merged into Stray: 1,023
+Excluded: invalid (negative) age: 5
+Excluded: unknown sex or spay/neuter status: 743
+Excluded: unknown breed: 5
+Excluded: outcome before intake: 0
+Final analysis cohort (dogs): 79,284
+Adoptions (events): 40,005
+  outcome = Adoption: 40,005
+  outcome = Return to Owner: 18,713
+  outcome = Transfer: 17,978
+  outcome = Euthanasia: 1,676
+  outcome = Died/Other: 457
+  outcome = Still in shelter: 455
