@@ -55,6 +55,16 @@ for s in ["Small", "Medium", "Large"]:
                       "returned": round(float((g.outcome == "Return to Owner").mean() * 100), 1),
                       "median": km_curve(g)[1]})
 
+breed_rows = []
+for s, lab in [("Pit bull type", "Pit bull type"), ("Labrador retriever", "Labrador"), ("Chihuahua", "Chihuahua"),
+               ("German shepherd", "German shepherd"), ("Other", "Other breeds")]:
+    g = d[d["breed_group"] == s]
+    breed_rows.append({"label": lab, "n": int(len(g)),
+                       "adopted": round(float((g.outcome == "Adoption").mean() * 100), 1),
+                       "transfer": round(float((g.outcome == "Transfer").mean() * 100), 1),
+                       "returned": round(float((g.outcome == "Return to Owner").mean() * 100), 1),
+                       "median": km_curve(g)[1]})
+
 all_curve, all_median = km_curve(d)
 
 
@@ -82,6 +92,7 @@ data = {
     "median_all": all_median,
     "outcomes": outcomes,
     "size": size_rows,
+    "breed_rows": breed_rows,
     # Computed from the analysis file (not in the SAS output): daily hazard by intake type.
     "hazard_type": hazard_type,
     "early_adoptions": {"total": int(len(early)), "owner": int((early.intake_type == "Owner Surrender").sum())},
