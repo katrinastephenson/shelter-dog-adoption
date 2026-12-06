@@ -193,10 +193,15 @@
   /* ===== 07 model ===== */
   .eqcard { padding: 1.3rem 1.5rem; container-type: inline-size; }
   .eqcard small { font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-  .eqcard .eq { font-family: "Iowan Old Style", Cambria, Georgia, serif; font-style: italic; font-size: clamp(.72rem, 3.55cqi, 1.6rem); color: #fff; margin: .6rem 0 1rem; max-width: none; line-height: 1.5; white-space: nowrap; }
+  .eqcard .eq { font-family: "Iowan Old Style", Cambria, Georgia, serif; font-style: italic; font-size: clamp(.72rem, 4.05cqi, 1.9rem); color: #fff; margin: .7rem 0 .9rem; max-width: none; line-height: 1.5; white-space: nowrap; }
   .eqcard .eq .up { font-style: normal; }
   .eqcard ul { font-size: .93rem; color: var(--on-ink-soft); }
   .eqcard ul b { color: var(--on-ink); font-weight: 600; }
+  .eqcard .eqsay { font-size: 1.02rem; color: var(--on-ink); max-width: none; }
+  .mparts .card { padding: 1.1rem 1.25rem; }
+  .mparts h3 { color: var(--accent-2); font-size: 1.08rem; }
+  .mparts p, .mparts li { font-size: 1rem; color: var(--on-ink-soft); max-width: none; }
+  .mparts b { color: var(--on-ink); }
   .ladder { list-style: none; padding: 0; display: grid; gap: .45rem; counter-reset: st; }
   .ladder li { counter-increment: st; margin: 0; padding: .55rem .8rem .55rem 2.6rem; position: relative; border-radius: var(--radius-sm); background: rgb(255 255 255 / .06); font-size: .93rem; color: var(--on-ink) !important; display: flex; justify-content: space-between; gap: 1rem; opacity: .2; transform: translateX(-10px); transition: opacity .5s, transform .5s var(--ease); }
   .ladder li::before { content: counter(st); position: absolute; left: .7rem; top: .55rem; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--accent-2); color: var(--ink); display: grid; place-items: center; font-size: .8em; font-weight: 800; }
@@ -337,11 +342,11 @@
           <p class="reveal">Stray dogs are held for 72 hours so an owner can reclaim them. Dogs surrendered by their owner can be adopted right away.<span class="cite">[3]</span> This results in a different hazard for strays compared to other intake types. Of the <span id="early-total"></span> adoptions before day 4, <span id="early-owner"></span> were owner surrenders.</p>
           <div class="card reveal" style="margin-bottom:.9rem">
             <h3>Why a Cox model</h3>
-            <p style="font-size:.95rem">No standard parametric distribution has a hazard with a step in it. Of four parametric models (PROC LIFEREG), lognormal had the lowest AIC (155,504.9) and exponential the highest (173,266.9). The Cox model leaves the baseline hazard unspecified.<span class="cite">[4]</span></p>
+            <p style="font-size:.95rem">No standard parametric distribution fits hazards with this shape. For this reason, a Cox PH model was used. Of four parametric models (PROC LIFEREG), lognormal had the lowest AIC (155,504.9) and exponential the highest (173,266.9).<span class="cite">[4]</span></p>
           </div>
           <div class="card reveal">
             <h3>Stratified by intake type</h3>
-            <p style="font-size:.95rem">Strays and owner surrenders have differently shaped hazards, so one cannot be a constant multiple of the other. A stratified model gives each intake type its own baseline hazard.<span class="cite">[4]</span></p>
+            <p style="font-size:.95rem">Strays and owner surrenders have differently shaped hazards so PH is violated. A stratified model gives each intake type its own baseline hazard.<span class="cite">[4]</span></p>
           </div>
         </div>
       </div>
@@ -387,8 +392,8 @@
             <p class="note" data-for="size">Kaplan-Meier, which accounts for censoring, puts small dogs first.</p>
             <p class="note" data-for="breed" hidden>Pit bull-type dogs have the longest Kaplan-Meier median time to adoption.</p></div>
         </div>
-        <p data-for="size" style="margin-top:1.2rem;color:var(--on-ink)">Size is assigned from the breed label. The curves differ by size (log-rank χ² = 2547.1, 2 df, P &lt; .001).</p>
-        <p data-for="breed" hidden style="margin-top:1.2rem;color:var(--on-ink)">Breed group is the first breed listed in the shelter record: the four most common breeds, and all other breeds together.</p>
+        <p data-for="size" style="margin-top:1.2rem;color:var(--on-ink)">Size is assigned from the breed label. A log-rank test shows that time to adoption differs by size (log-rank χ² = 2547.1, 2 df, P &lt; .001).</p>
+        <p data-for="breed" hidden style="margin-top:1.2rem;color:var(--on-ink)">Breed group was assigned as the first breed listed in the shelter record and includes the four most common breeds in the data; all other breeds are included in the "other" category.</p>
       </div>
     </div>
   </section>
@@ -413,7 +418,7 @@
           <h3>Schoenfeld residuals against ranked adoption time</h3>
           <div id="sch"></div>
           <div class="key"><span><i style="--c:var(--accent)"></i>stratify</span><span><i style="--c:#c2457a"></i>early and late effect</span><span><i style="--c:#8a91a6"></i>single hazard ratio</span></div>
-          <p class="note" style="margin-top:.6rem">Absolute correlation, breed model (PROC PHREG, PROC RANK, PROC CORR). With 40,005 adoptions nearly every correlation is statistically significant, so the size of the correlation and the plots guided the decisions.</p>
+          <p class="note" style="margin-top:.6rem">Absolute correlation, breed model (PROC PHREG, PROC RANK, PROC CORR). With 40,005 adoptions nearly every correlation is statistically significant, so the size of the correlation and the plots guided the modeling choices.</p>
         </div>
       </div>
     </div>
@@ -423,23 +428,37 @@
   <section id="c7" class="band-dark band-glow">
     <div class="wrap">
       <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">07</span><div><h2>The Model</h2></div></header>
-      <div class="cols" style="--cols: 1.35fr 1fr">
-        <div class="card eqcard reveal">
+      <div class="cols" style="--cols: 1.5fr 1fr">
+        <div class="card eqcard reveal" style="align-self:stretch;display:flex;flex-direction:column;justify-content:center">
           <small>Stratified Cox model with Heaviside functions</small>
-          <p class="eq">h<sub>g</sub>(t, <span class="up">X</span>) = h<sub>0g</sub>(t) · exp[ β′<span class="up">X</span> + δ<sub>1</sub>′<span class="up">C</span> · g<sub>1</sub>(t) + δ<sub>2</sub>′<span class="up">C</span> · g<sub>2</sub>(t) ]</p>
-          <ul>
-            <li><b>g = 1, …, 9 strata:</b> intake type × intake period, each with its own baseline hazard h<sub>0g</sub>(t).</li>
-            <li><b>X:</b> age group, breed group or size, sex, spay/neuter status, mixed breed.</li>
-            <li><b>C:</b> intake condition (injured, sick, other).</li>
-            <li><b>g<sub>1</sub>(t) = 1 if t ≤ 14 days; g<sub>2</sub>(t) = 1 if t &gt; 14 days.</b></li>
-          </ul>
+          <p class="eq">h<sub>g</sub>(t, <span class="up">X</span>) = h<sub>0g</sub>(t) exp[ β′<span class="up">X</span> + δ<sub>1</sub>′<span class="up">C</span>·I(t ≤ 14) + δ<sub>2</sub>′<span class="up">C</span>·I(t &gt; 14) ]</p>
+          <p class="eqsay">The hazard of adoption for a dog in stratum g on day t is that stratum's baseline hazard, multiplied by a term for the dog's characteristics.</p>
           <p class="note" style="margin-top:.8rem">Kleinbaum &amp; Klein, Chapters 5 and 6.<span class="cite">[4]</span> Fit with PROC PHREG, Efron method for ties.</p>
         </div>
         <div class="reveal">
           <h3 style="color:var(--on-ink)">Model selection by AIC</h3>
           <ol class="ladder" id="ladder"></ol>
           <p class="note" style="margin-top:.8rem">Black coat was tested and dropped: hazard ratio 0.99 (95% CI, 0.96 to 1.01); likelihood ratio χ² = 1.46, 1 df, P = .23.</p>
-          <p class="note">Breed group and size are closely related, so they are fit in two separate final models.</p>
+        </div>
+      </div>
+      <div class="cols mparts reveal" style="--cols: 1fr 1fr 1fr; margin-top:1.2rem">
+        <div class="card">
+          <h3>Two stratification variables</h3>
+          <ul>
+            <li><b>Intake type:</b> stray, owner surrender, public assist.</li>
+            <li><b>Intake period:</b> 2013–2019, 2020–2021, 2022–2025.</li>
+          </ul>
+          <p>3 × 3 = 9 strata (g = 1, …, 9). Each stratum has its own baseline hazard h<sub>0g</sub>(t). No hazard ratio is estimated for these two variables.</p>
+        </div>
+        <div class="card">
+          <h3>X: one hazard ratio each</h3>
+          <p>Age group, breed group or size, sex, spay/neuter status, and mixed breed. exp(β) is the hazard ratio. It is the same in every stratum and does not change over time.</p>
+          <p>Breed group and size are closely related, so they are fit in two separate final models.</p>
+        </div>
+        <div class="card">
+          <h3>C: intake condition, early and late</h3>
+          <p>Injured, sick, or other, each compared with normal. I(t ≤ 14) = 1 during the first 14 days of a dog's stay, and I(t &gt; 14) = 1 after that.</p>
+          <p>exp(δ<sub>1</sub>) is the hazard ratio for days 1–14, and exp(δ<sub>2</sub>) is the hazard ratio after day 14.</p>
         </div>
       </div>
     </div>
@@ -485,7 +504,7 @@
         <div>
           <p class="reveal">In the first 14 days, injured dogs are adopted at <b>0.28 times</b> and sick dogs at <b>0.49 times</b> the rate of dogs in normal condition.</p>
           <p class="reveal">After day 14 the gap is smaller: <b>0.70</b> for injured and <b>0.87</b> for sick dogs.</p>
-          <div class="card reveal"><h3>Is the change real?</h3><p style="font-size:.95rem">Yes. The early and late hazard ratios differ for every condition (Wald χ² = 269.0 for injured, 70.3 for sick, 300.1 for other; 1 df each; P &lt; .001).</p></div>
+          <div class="card reveal"><h3>Do the early and late hazard ratios differ?</h3><p style="font-size:.95rem">Yes. For each condition, a Wald test rejects the hypothesis that the early and late hazard ratios are equal (χ² = 269.0 for injured, 70.3 for sick, 300.1 for other; 1 df each; P &lt; .001). The effect of intake condition changes over time, which supports estimating it separately for the two periods.</p></div>
           <p class="note reveal" style="margin-top:.8rem">The size model gives nearly the same values.</p>
         </div>
       </div>
