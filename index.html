@@ -392,7 +392,7 @@
             <p class="note" data-for="size">Kaplan-Meier, which accounts for censoring, puts small dogs first.</p>
             <p class="note" data-for="breed" hidden>Pit bull-type dogs have the longest Kaplan-Meier median time to adoption.</p></div>
         </div>
-        <p data-for="size" style="margin-top:1.2rem;color:var(--on-ink)">Size is assigned from the breed label. A log-rank test shows that time to adoption differs by size (log-rank χ² = 2547.1, 2 df, P &lt; .001).</p>
+        <p data-for="size" style="margin-top:1.2rem;color:var(--on-ink)">Size is assigned from the breed label. A log-rank test shows that time to adoption differs by size (χ² = 2547.1, 2 df, P &lt; .001).</p>
         <p data-for="breed" hidden style="margin-top:1.2rem;color:var(--on-ink)">Breed group was assigned as the first breed listed in the shelter record and includes the four most common breeds in the data; all other breeds are included in the "other" category.</p>
       </div>
     </div>
@@ -406,7 +406,7 @@
         <div class="card viewer reveal" id="llsbox">
           <div class="controls">
             <button class="btn light" data-img="img/sas/lls_intake_type.png" data-cap="Intake type: PH assumption does not hold." aria-pressed="true">Intake type</button>
-            <button class="btn light" data-img="img/sas/lls_period.png" data-cap="Intake period: the curves start apart and come together, indicating PH may not hold" aria-pressed="false">Intake period</button>
+            <button class="btn light" data-img="img/sas/lls_period.png" data-cap="Intake period: the curves start apart and come together, indicating PH may not hold." aria-pressed="false">Intake period</button>
             <button class="btn light" data-img="img/sas/lls_condition.png" data-cap="Intake condition: the curves converge over time." aria-pressed="false">Intake condition</button>
             <button class="btn light" data-img="img/sas/lls_age.png" data-cap="Age group: PH assumption seems fairly reasonable." aria-pressed="false">Age group</button>
           </div>
@@ -530,8 +530,8 @@
             <div class="stat"><b>1.5%</b><span>of dogs (1,227) have a residual above 3</span></div>
             <div class="stat"><b>0.3%</b><span>of dogs (223) have a residual above 5</span></div>
           </div>
-          <p class="reveal" style="margin-top:1rem">Below the line means fewer adoptions than the model predicts. For a small group of dogs with long stays, the model overpredicts adoption.</p>
-          <p class="reveal">The shelter data does not record everything that affects adoption, so this is a limitation of the model, not a reason to change it.</p>
+          <p class="reveal" style="margin-top:1rem">Below the line means fewer adoptions than the model predicts. For a small group of dogs with long stays, the model predicts earlier adoption than what was observed.</p>
+          <p class="reveal">The shelter data does not record everything that affects adoption, so this is a limitation of the model.</p>
         </div>
       </div>
     </div>
@@ -544,22 +544,22 @@
       <div class="cols" style="--cols: 1.5fr .8fr">
         <div>
           <ol class="takes reveal">
-            <li><b>Question 1.</b> Age, intake condition, breed group, size, sex, and mixed breed are each associated with time to adoption. Coat color and spay/neuter status are not.</li>
-            <li><b>Question 2.</b> Yes. After adjustment, older dogs are adopted at lower rates, and injured and sick dogs are adopted at much lower rates in their first 14 days.</li>
-            <li><b>The method matters.</b> Raw percentages put small dogs last. Kaplan-Meier and Cox models, which account for censoring, put them first.</li>
+            <li><b>Primary question.</b> Age, intake condition, breed group, size, sex, and mixed breed are each associated with time to adoption. Coat color and spay/neuter status are not.</li>
+            <li><b>Secondary question.</b> After adjustment, older dogs are adopted at lower rates, and injured and sick dogs are adopted at much lower rates in their first 14 days.</li>
+            <li><b>Other observations.</b> Raw percentages put small dogs last to be adopted, because more of them are transferred. Kaplan-Meier and Cox models, which account for censoring, show they are adopted soonest.</li>
           </ol>
           <div class="card limits reveal" style="margin-top:1.1rem">
             <h3>Limitations</h3>
             <ul>
               <li>Breed is assigned by shelter staff from appearance, which is unreliable,<span class="cite">[5]</span> and size is inferred from the breed label.</li>
               <li>Other outcomes are treated as censoring: the results describe the rate of adoption among dogs still in the shelter, not the probability of ever being adopted.</li>
-              <li>One shelter, each dog's first stay only, and a single 14-day cut point for intake condition.</li>
+              <li>One shelter, each dog's first stay only (they could have multiple stays), and a single 14-day cut point for intake condition.</li>
             </ul>
           </div>
         </div>
         <figure class="photo crop reveal">
           <img src="img/ru-garden.jpg" alt="A small black dog sitting on a stepping stone in a garden, looking up at the camera." width="999" height="1080" loading="lazy">
-          <figcaption>Ru. Thank you. Questions?</figcaption>
+          <figcaption>Thank you! Questions?</figcaption>
         </figure>
       </div>
     </div>
