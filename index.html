@@ -93,6 +93,8 @@
   .chapter-head .kicker { font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
   .band-dark .chapter-head .kicker { color: var(--accent-2); }
   .chapter-head h2 { margin: .2rem 0 0; max-width: 28ch; }
+  .chapter-head.solo h2 { margin: 0; color: var(--accent); }
+  .band-dark .chapter-head.solo h2 { color: var(--accent-2); }
   @media (max-width: 640px) { .chapter-head { grid-template-columns: 1fr; gap: .5rem; } }
 
   /* ===== Shared pieces ===== */
@@ -123,6 +125,9 @@
   .stat { padding: 1rem 1.2rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
   .stat b { display: block; font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stat span { font-size: .9rem; color: var(--text-soft); }
+  .stat-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45rem; }
+  .stat-top strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; color: var(--text); }
+  .stat-top + span { display: block; margin-top: .3rem; }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem .6rem; margin: .6rem .2rem 0; }
   .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem; border-radius: 999px; background: rgb(255 255 255 / .06); border: 1px solid var(--line-ink); font-size: .82rem; color: var(--on-ink-soft); }
   .chip i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: none; }
@@ -277,7 +282,7 @@
   <!-- ============ 01 QUESTION ============ -->
   <section id="c1">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">01</span><div><span class="kicker">Introduction</span><h2>The research questions</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">01</span><div><h2>The Research Questions</h2></div></header>
       <div class="cols" style="--cols: 1.5fr .8fr">
         <div>
           <p class="reveal">Long stays in shelters are stressful for homeless dogs, and over-populated shelters burden staff that are often volunteers. The longer a dog stays in the shelter, the less capacity the shelter has to take in more homeless animals. For this analysis, we referred to earlier studies that have related dog characteristics to time to adoption and shelter outcomes.<span class="cite">[6,7]</span></p>
@@ -298,21 +303,21 @@
   <!-- ============ 02 DATA ============ -->
   <section id="c2" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">02</span><div><span class="kicker">The data</span><h2>79,284 dogs, and half of them left by adoption</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">02</span><div><h2>The Data</h2></div></header>
       <div class="stat-row reveal">
-        <div class="stat"><b>79,284</b><span>dogs, one stay each (the first intake)</span></div>
-        <div class="stat"><b>40,005</b><span>adoptions (the event)</span></div>
-        <div class="stat"><b>11.6</b><span>years of intakes, October 2013 to May 2025</span></div>
-        <div class="stat"><b>17</b><span>days: Kaplan-Meier median time to adoption</span></div>
+        <div class="stat"><div class="stat-top"><b>79,284</b><strong>Dogs</strong></div></div>
+        <div class="stat"><div class="stat-top"><b>40,005</b><strong>Adoptions</strong></div></div>
+        <div class="stat"><div class="stat-top"><b>11.6</b><strong>Years</strong></div><span>(October 2013 &ndash; May 2025)</span></div>
+        <div class="stat"><div class="stat-top"><b>17</b><strong>Days</strong></div><span>(KM median time to adoption)</span></div>
       </div>
       <div class="reveal" id="outcomes" style="margin-top:1.4rem">
-        <h3>How each dog's stay ended</h3>
+        <h3>Observed outcomes (by proportion)</h3>
         <div class="obar" role="img" aria-label="Stacked bar of outcomes: adoption 50.5 percent, return to owner 23.6 percent, transfer 22.7 percent, euthanasia, died or other 2.7 percent, still in shelter 0.6 percent."></div>
         <div class="okey"></div>
       </div>
       <div class="cols reveal" style="margin-top:1.3rem">
-        <div class="card"><h3>Time and event</h3><p>Time is days from intake. The event is <span class="tagev">ADOPTION</span>. Intake and outcome records are matched on the shelter's Animal ID.<span class="cite">[1,2]</span></p></div>
-        <div class="card"><h3>Censoring</h3><p>A dog that left another way is <span class="tagcz">CENSORED</span> on that day, so the models describe the cause-specific hazard of adoption: the rate of adoption among dogs still in the shelter.</p></div>
+        <div class="card"><h3>Time and Event of Interest</h3><p>Time is measured in days. The event of interest is <span class="tagev">ADOPTION</span> defined as the number of days from intake to adoption. Intake and outcome records are matched on the shelter's Animal ID.<span class="cite">[1,2]</span></p></div>
+        <div class="card"><h3>Censoring</h3><p>A dog that left the shelter any other way is <span class="tagcz">CENSORED</span> on the day recorded. The models describe the cause-specific hazard of adoption: the rate of adoption among dogs still in the shelter.</p></div>
       </div>
     </div>
   </section>
