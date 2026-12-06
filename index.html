@@ -250,7 +250,7 @@
   <a href="#c1">1 Questions</a>
   <a href="#c2">2 Data</a>
   <a href="#c3">3 Hazard</a>
-  <a href="#c4">4 Who waits</a>
+  <a href="#c4">4 KM Curves</a>
   <a href="#c5">5 Size</a>
   <a href="#c6">6 Assumptions</a>
   <a href="#c7">7 Model</a>
@@ -286,7 +286,7 @@
       <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">01</span><div><h2>The Research Questions</h2></div></header>
       <div class="cols" style="--cols: 1.5fr .8fr">
         <div>
-          <p class="reveal">Long stays in shelters are stressful for homeless dogs, and over-populated shelters burden staff that are often volunteers. The longer a dog stays in the shelter, the less capacity the shelter has to take in more homeless animals. For this analysis, we referred to earlier studies that have related dog characteristics to time to adoption and shelter outcomes.<span class="cite">[6,7]</span></p>
+          <p class="reveal">Long stays in shelters are stressful for homeless dogs, and over-populated shelters burden staff and volunteers. The longer a dog stays in the shelter, the less capacity the shelter has to take in more homeless animals. For this analysis, we referred to earlier studies that have related dog characteristics to time to adoption and shelter outcomes.<span class="cite">[6,7]</span></p>
           <div class="qs">
             <div class="card q reveal"><small>Primary question</small><b>Which characteristics of shelter dogs at intake are associated with time to adoption?</b><span class="q-sub">Breed, size, age, condition at intake, and color.</span></div>
             <div class="card q reveal"><small>Secondary question</small><b>Do older dogs and dogs entering in poor condition (sick or injured) wait longer to be adopted, after adjusting for other factors?</b></div>
@@ -318,7 +318,7 @@
       </div>
       <div class="cols reveal" style="margin-top:1.3rem">
         <div class="card"><h3>Time and Event of Interest</h3><p>Time is measured in days from intake. The event of interest is <span class="tagev">ADOPTION</span>. Intake and outcome records are matched on the shelter's Animal ID.<span class="cite">[1,2]</span></p></div>
-        <div class="card"><h3>Censoring</h3><p>A dog that left the shelter any other way is <span class="tagcz">CENSORED</span> on the day recorded. The models describe the cause-specific hazard of adoption: the rate of adoption among dogs still in the shelter.</p></div>
+        <div class="card"><h3>Censoring</h3><p>A dog that left the shelter any other way is <span class="tagcz">CENSORED</span>. The models describe the cause-specific hazard of adoption: the rate of adoption among dogs still in the shelter.</p></div>
       </div>
     </div>
   </section>
@@ -326,20 +326,20 @@
   <!-- ============ 03 HAZARD ============ -->
   <section id="c3">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">03</span><div><span class="kicker">The shape of the hazard</span><h2>The stray hold shapes the hazard</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">03</span><div><h2>The Hazard</h2></div></header>
       <div class="cols" style="--cols: 1.6fr 1fr">
         <div class="arena reveal" id="hazbox">
           <div id="hazard"></div>
           <p class="cap"><b>Daily chance of adoption</b> for dogs still in the shelter, by intake type (life-table estimate from the analysis file). The shaded days are the 72-hour stray hold.<span class="cite">[3]</span></p>
         </div>
         <div>
-          <p class="reveal">Stray dogs are held for 72 hours so an owner can reclaim them. Dogs surrendered by their owner can be adopted right away.<span class="cite">[3]</span> Of the <span id="early-total"></span> adoptions before day 4, <span id="early-owner"></span> were owner surrenders.</p>
+          <p class="reveal">Stray dogs are held for 72 hours so an owner can reclaim them. Dogs surrendered by their owner can be adopted right away.<span class="cite">[3]</span> This results in a different hazard for strays compared to other intake types. Of the <span id="early-total"></span> adoptions before day 4, <span id="early-owner"></span> were owner surrenders.</p>
           <div class="card reveal" style="margin-bottom:.9rem">
             <h3>Why a Cox model</h3>
             <p style="font-size:.95rem">No standard parametric distribution has a hazard with a step in it. Of four parametric models (PROC LIFEREG), lognormal had the lowest AIC (155,504.9) and exponential the highest (173,266.9). The Cox model leaves the baseline hazard unspecified.<span class="cite">[4]</span></p>
           </div>
           <div class="card reveal">
-            <h3>Why stratify by intake type</h3>
+            <h3>Stratified by intake type</h3>
             <p style="font-size:.95rem">Strays and owner surrenders have differently shaped hazards, so one cannot be a constant multiple of the other. A stratified model gives each intake type its own baseline hazard.<span class="cite">[4]</span></p>
           </div>
         </div>
@@ -350,7 +350,7 @@
   <!-- ============ 04 KM ============ -->
   <section id="c4" class="band-dark band-glow">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">04</span><div><span class="kicker">Kaplan-Meier curves</span><h2>Puppies leave fastest. Older, injured, and sick dogs wait longer</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">04</span><div><h2>Kaplan-Meier Curves</h2></div></header>
       <div class="arena reveal" id="kmbox">
         <div class="controls">
           <button class="btn" data-km="age" aria-pressed="true">Age group</button>
@@ -369,7 +369,7 @@
   <!-- ============ 05 SIZE ============ -->
   <section id="c5" class="band-dark">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">05</span><div><span class="kicker">Why survival methods</span><h2>Small dogs are adopted fastest, even though fewer of them are adopted</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">05</span><div><h2>Adoption by Size</h2></div></header>
       <div class="cols reveal" id="sizebox" style="--cols: 1fr 1fr 1fr">
         <div class="card bars"><h3>Left by adoption</h3><div data-bars="adopted" data-unit="%" data-max="60"></div><p class="note">The raw percentage puts small dogs last.</p></div>
         <div class="card bars"><h3>Transferred to a rescue partner</h3><div data-bars="transfer" data-unit="%" data-max="60"></div><p class="note">More small dogs leave before anyone can adopt them.</p></div>
@@ -382,7 +382,7 @@
   <!-- ============ 06 ASSUMPTIONS ============ -->
   <section id="c6" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">06</span><div><span class="kicker">Checking proportional hazards</span><h2>Proportional hazards fails for intake type, intake period, and intake condition</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">06</span><div><h2>Checking Proportional Hazards</h2></div></header>
       <div class="cols" style="--cols: 1.15fr 1fr">
         <div class="card viewer reveal" id="llsbox">
           <div class="controls">
@@ -408,7 +408,7 @@
   <!-- ============ 07 MODEL ============ -->
   <section id="c7" class="band-dark band-glow">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">07</span><div><span class="kicker">The model</span><h2>A stratified Cox model with early and late effects for intake condition</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">07</span><div><h2>The Model</h2></div></header>
       <div class="cols" style="--cols: 1.35fr 1fr">
         <div class="card eqcard reveal">
           <small>Stratified Cox model with Heaviside functions</small>
@@ -434,7 +434,7 @@
   <!-- ============ 08 RESULTS ============ -->
   <section id="c8" class="band-dark">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">08</span><div><span class="kicker">Results · research question 1</span><h2>Age, breed, and size move the adoption rate the most</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">08</span><div><h2>Results: Hazard Ratios</h2></div></header>
       <div class="cols" style="--cols: 1.7fr 1fr">
         <div class="arena reveal" id="forestbox">
           <div class="controls">
@@ -462,7 +462,7 @@
   <!-- ============ 09 CONDITION ============ -->
   <section id="c9">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">09</span><div><span class="kicker">Results · research question 2</span><h2>Injury and illness matter most in the first two weeks</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">09</span><div><h2>Results: Intake Condition</h2></div></header>
       <div class="cols" style="--cols: 1.5fr 1fr">
         <div class="arena reveal" id="condbox">
           <div id="cond"></div>
@@ -481,7 +481,7 @@
   <!-- ============ 10 FIT ============ -->
   <section id="c10" class="band-tint">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">10</span><div><span class="kicker">Checking the fit</span><h2>The model fits more than 98% of dogs and misses the long-stayers</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">10</span><div><h2>Model Fit</h2></div></header>
       <div class="cols" style="--cols: 1.15fr 1fr">
         <div class="card viewer reveal" id="csbox">
           <div class="controls">
@@ -507,7 +507,7 @@
   <!-- ============ 11 TAKEAWAYS ============ -->
   <section id="c11" class="band-dark band-glow">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">11</span><div><span class="kicker">Conclusions</span><h2>Age, condition, breed, and size all change how long a dog waits</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">11</span><div><h2>Conclusions</h2></div></header>
       <div class="cols" style="--cols: 1.5fr .8fr">
         <div>
           <ol class="takes reveal">
@@ -535,7 +535,7 @@
   <!-- ============ REFERENCES ============ -->
   <section id="c12">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">12</span><div><span class="kicker">Sources</span><h2>References</h2></div></header>
+      <header class="chapter-head solo reveal"><span class="chapter-num" aria-hidden="true">12</span><div><h2>References</h2></div></header>
       <div class="refs reveal">
         <h3>Data</h3>
         <ol>
