@@ -133,6 +133,7 @@
   .q { border-left: 5px solid var(--accent); }
   .q small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .q b { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.25; }
+  .q .q-sub { display: block; margin-top: .35rem; font-size: .95rem; color: var(--text-soft); }
 
   /* ===== 02 data ===== */
   .obar { display: flex; height: 58px; border-radius: 14px; overflow: hidden; clip-path: inset(0 100% 0 0 round 14px); transition: clip-path 1.6s var(--ease); }
@@ -240,7 +241,7 @@
 
 <nav class="nav" aria-label="Slides">
   <a href="#home">Title</a>
-  <a href="#c1">1 Question</a>
+  <a href="#c1">1 Questions</a>
   <a href="#c2">2 Data</a>
   <a href="#c3">3 Hazard</a>
   <a href="#c4">4 Who waits</a>
@@ -276,13 +277,13 @@
   <!-- ============ 01 QUESTION ============ -->
   <section id="c1">
     <div class="wrap">
-      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">01</span><div><span class="kicker">The question</span><h2>How long does a shelter dog wait, and what makes the wait longer?</h2></div></header>
+      <header class="chapter-head reveal"><span class="chapter-num" aria-hidden="true">01</span><div><span class="kicker">Introduction</span><h2>The research questions</h2></div></header>
       <div class="cols" style="--cols: 1.5fr .8fr">
         <div>
-          <p class="reveal">Every day in a shelter is a day a dog is not in a home, and a kennel that is not free for the next dog. Earlier studies have related dog characteristics to time to adoption and to shelter outcomes.<span class="cite">[6,7]</span></p>
+          <p class="reveal">Long stays in shelters are stressful for homeless dogs, and over-populated shelters burden staff that are often volunteers. The longer a dog stays in the shelter, the less capacity the shelter has to take in more homeless animals. For this analysis, we referred to earlier studies that have related dog characteristics to time to adoption and shelter outcomes.<span class="cite">[6,7]</span></p>
           <div class="qs">
-            <div class="card q reveal"><small>Research question 1</small><b>Which characteristics at intake are associated with time to adoption?</b></div>
-            <div class="card q reveal"><small>Research question 2</small><b>Do older dogs and dogs entering in poor condition wait longer to be adopted, after adjusting for other factors?</b></div>
+            <div class="card q reveal"><small>Primary question</small><b>Which characteristics of shelter dogs at intake are associated with time to adoption?</b><span class="q-sub">Breed, size, age, condition at intake, and color.</span></div>
+            <div class="card q reveal"><small>Secondary question</small><b>Do older dogs and dogs entering in poor condition (sick or injured) wait longer to be adopted, after adjusting for other factors?</b></div>
           </div>
           <p class="note reveal" style="margin-top:1rem">Methods: Kaplan-Meier curves and log-rank tests, then Cox proportional hazards models, in SAS.<span class="cite">[4]</span></p>
         </div>
